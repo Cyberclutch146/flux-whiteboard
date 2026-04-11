@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Users, FilePlus, LogOut, ArrowRight, X, Sun, Moon, Menu, Github, Linkedin, Instagram, Globe } from "lucide-react";
+import { User, Users, FilePlus, LogOut, ArrowRight, X, Sun, Moon, Github, Linkedin, Instagram, Globe, Pencil, Check } from "lucide-react";
 import { useState, useRef } from "react";
 import Noise from "./Noise";
 import TextPressure from "./TextPressure";
@@ -11,12 +11,13 @@ import { useBoardStore } from "@/store/board";
 interface DashboardProps {
   user: any;
   onSignOut: () => void;
+  onRename: (name: string) => void;
   onJoinRoom: (roomId: string) => void;
   onCreateRoom: () => void;
   onSolo: () => void;
 }
 
-export default function Dashboard({ user, onSignOut, onJoinRoom, onCreateRoom, onSolo }: DashboardProps) {
+export default function Dashboard({ user, onSignOut, onRename, onJoinRoom, onCreateRoom, onSolo }: DashboardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState<'mode' | 'lobby'>('mode');
   const [showJoin, setShowJoin] = useState(false);
@@ -24,6 +25,8 @@ export default function Dashboard({ user, onSignOut, onJoinRoom, onCreateRoom, o
   const [menuOpen, setMenuOpen] = useState(false);
   const [localMode, setLocalMode] = useState<'notebook' | 'board'>('notebook');
   const [showConnectPanel, setShowConnectPanel] = useState(false);
+  const [editingName, setEditingName] = useState(false);
+  const [nameInput, setNameInput] = useState(user?.displayName || "");
   
   const { theme, toggleTheme, setMode } = useBoardStore();
 
@@ -96,7 +99,7 @@ export default function Dashboard({ user, onSignOut, onJoinRoom, onCreateRoom, o
 
         <div className="relative group pointer-events-auto">
           <button 
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => { setMenuOpen(!menuOpen); setNameInput(user?.displayName || ''); setEditingName(false); }}
             className="flex items-center gap-3 pl-4 pr-5 py-2.5 bg-[var(--bg-primary)]/80 backdrop-blur-md border border-[var(--border-secondary)] hover:bg-[var(--bg-secondary)] rounded-full transition-all duration-300 text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-xl hover:shadow-2xl"
           >
             <span className="font-semibold tracking-wide text-xs uppercase">
@@ -111,14 +114,49 @@ export default function Dashboard({ user, onSignOut, onJoinRoom, onCreateRoom, o
                 initial={{ opacity: 0, y: 10, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                className="absolute top-14 right-0 w-48 bg-[var(--bg-primary)]/90 backdrop-blur-xl border border-[var(--border-secondary)] shadow-2xl rounded-2xl p-2 flex flex-col gap-1 overflow-hidden"
+                className="absolute top-14 right-0 w-56 bg-[var(--bg-primary)]/90 backdrop-blur-xl border border-[var(--border-secondary)] shadow-2xl rounded-2xl p-2 flex flex-col gap-1 overflow-hidden"
               >
+                {/* Rename username */}
+                {editingName ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (nameInput.trim()) { onRename(nameInput.trim()); }
+                      setEditingName(false);
+                      setMenuOpen(false);
+                    }}
+                    className="flex items-center gap-2 px-3 py-2"
+                  >
+                    <input
+                      autoFocus
+                      value={nameInput}
+                      onChange={(e) => setNameInput(e.target.value)}
+                      maxLength={24}
+                      placeholder="New name…"
+                      className="flex-1 bg-[var(--bg-secondary)] border border-[var(--border-secondary)] rounded-lg px-2 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-muted)] w-0"
+                    />
+                    <button type="submit" className="text-[#2ecc71] hover:scale-110 transition-transform shrink-0">
+                      <Check size={15} />
+                    </button>
+                  </form>
+                ) : (
+                  <button
+                    onClick={() => setEditingName(true)}
+                    className="w-full flex items-center justify-start gap-3 px-3 py-3 rounded-xl hover:bg-[var(--bg-secondary)] text-sm font-semibold text-[var(--text-primary)] transition-colors"
+                  >
+                    <Pencil size={14} className="opacity-60" />
+                    Set Username
+                  </button>
+                )}
+
+                <div className="mx-3 my-1 h-px bg-[var(--border-secondary)]" />
+
                 <button 
-                  onClick={onSignOut}
+                  onClick={() => { setMenuOpen(false); onSignOut(); }}
                   className="w-full flex items-center justify-start gap-3 px-3 py-3 rounded-xl hover:bg-[#e74c3c]/10 text-sm font-bold text-[#e74c3c] transition-colors"
                 >
                   <LogOut size={16} />
-                  Sign Out
+                  Leave Session
                 </button>
               </motion.div>
             )}
