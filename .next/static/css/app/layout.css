@@ -766,6 +766,9 @@ video {
 .top-\[40\%\]{
   top: 40%;
 }
+.left-3\.5{
+  left: 0.875rem;
+}
 .z-0{
   z-index: 0;
 }
@@ -971,6 +974,9 @@ video {
 .h-screen{
   height: 100vh;
 }
+.h-\[60px\]{
+  height: 60px;
+}
 .max-h-\[calc\(100vh-160px\)\]{
   max-height: calc(100vh - 160px);
 }
@@ -1045,6 +1051,9 @@ video {
 }
 .w-px{
   width: 1px;
+}
+.w-\[220px\]{
+  width: 220px;
 }
 .min-w-0{
   min-width: 0px;
@@ -1243,6 +1252,9 @@ video {
 }
 .gap-8{
   gap: 2rem;
+}
+.gap-5{
+  gap: 1.25rem;
 }
 .space-y-0\.5 > :not([hidden]) ~ :not([hidden]){
   --tw-space-y-reverse: 0;
@@ -1585,6 +1597,9 @@ video {
 .p-8{
   padding: 2rem;
 }
+.p-7{
+  padding: 1.75rem;
+}
 .px-1{
   padding-left: 0.25rem;
   padding-right: 0.25rem;
@@ -1703,6 +1718,9 @@ video {
 .pt-32{
   padding-top: 8rem;
 }
+.pl-9{
+  padding-left: 2.25rem;
+}
 .text-left{
   text-align: left;
 }
@@ -1767,6 +1785,10 @@ video {
 .text-xs{
   font-size: 0.75rem;
   line-height: 1rem;
+}
+.text-base{
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
 .font-black{
   font-weight: 900;
