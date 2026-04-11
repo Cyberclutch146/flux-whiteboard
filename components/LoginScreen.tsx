@@ -37,7 +37,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
         className="relative z-10 flex flex-col items-center gap-6 w-full px-4"
       >
         {/* Logo */}
-        <div className="w-[220px] h-[60px] flex items-center justify-center pointer-events-none">
+        <div className="w-[220px] h-[110px] flex items-center justify-center pointer-events-none">
           {/* @ts-ignore */}
           <TextPressure
             text="SYNQ"
@@ -79,7 +79,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Your name (optional)"
                 maxLength={24}
-                className="w-full pl-9 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder-white/25 focus:outline-none focus:border-white/30 transition-all"
+                className="w-full pl-9 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder-white/25 focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-white/30 transition-all"
               />
             </div>
 
@@ -87,7 +87,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
               type="submit"
               whileHover={{ scale: 1.02, y: -1 }}
               whileTap={{ scale: 0.97 }}
-              className="flex items-center justify-center gap-2 w-full py-3.5 bg-white text-black font-extrabold text-xs tracking-[0.15em] uppercase rounded-xl shadow-lg hover:shadow-white/20 transition-all"
+              className="flex items-center justify-center gap-2 w-full py-3.5 bg-white/10 hover:bg-white/15 border border-white/10 text-white font-medium text-sm rounded-xl transition-all shadow-lg"
             >
               <Sparkles size={14} />
               Enter Workspace

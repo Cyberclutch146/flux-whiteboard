@@ -724,6 +724,9 @@ video {
 .left-1\/2{
   left: 50%;
 }
+.left-3\.5{
+  left: 0.875rem;
+}
 .left-4{
   left: 1rem;
 }
@@ -765,9 +768,6 @@ video {
 }
 .top-\[40\%\]{
   top: 40%;
-}
-.left-3\.5{
-  left: 0.875rem;
 }
 .z-0{
   z-index: 0;
@@ -959,8 +959,8 @@ video {
 .h-\[600px\]{
   height: 600px;
 }
-.h-\[70px\]{
-  height: 70px;
+.h-\[60px\]{
+  height: 60px;
 }
 .h-\[800px\]{
   height: 800px;
@@ -974,8 +974,8 @@ video {
 .h-screen{
   height: 100vh;
 }
-.h-\[60px\]{
-  height: 60px;
+.h-\[110px\]{
+  height: 110px;
 }
 .max-h-\[calc\(100vh-160px\)\]{
   max-height: calc(100vh - 160px);
@@ -1028,11 +1028,11 @@ video {
 .w-96{
   width: 24rem;
 }
+.w-\[220px\]{
+  width: 220px;
+}
 .w-\[240px\]{
   width: 240px;
-}
-.w-\[260px\]{
-  width: 260px;
 }
 .w-\[400px\]{
   width: 400px;
@@ -1051,9 +1051,6 @@ video {
 }
 .w-px{
   width: 1px;
-}
-.w-\[220px\]{
-  width: 220px;
 }
 .min-w-0{
   min-width: 0px;
@@ -1238,23 +1235,20 @@ video {
 .gap-2{
   gap: 0.5rem;
 }
-.gap-2\.5{
-  gap: 0.625rem;
-}
 .gap-3{
   gap: 0.75rem;
 }
 .gap-4{
   gap: 1rem;
 }
+.gap-5{
+  gap: 1.25rem;
+}
 .gap-6{
   gap: 1.5rem;
 }
 .gap-8{
   gap: 2rem;
-}
-.gap-5{
-  gap: 1.25rem;
 }
 .space-y-0\.5 > :not([hidden]) ~ :not([hidden]){
   --tw-space-y-reverse: 0;
@@ -1543,6 +1537,9 @@ video {
   --tw-bg-opacity: 1;
   background-color: rgb(250 204 21 / var(--tw-bg-opacity, 1));
 }
+.bg-white\/10{
+  background-color: rgb(255 255 255 / 0.1);
+}
 .bg-gradient-to-r{
   background-image: linear-gradient(to right, var(--tw-gradient-stops));
 }
@@ -1594,11 +1591,11 @@ video {
 .p-6{
   padding: 1.5rem;
 }
-.p-8{
-  padding: 2rem;
-}
 .p-7{
   padding: 1.75rem;
+}
+.p-8{
+  padding: 2rem;
 }
 .px-1{
   padding-left: 0.25rem;
@@ -1691,9 +1688,6 @@ video {
 .pb-8{
   padding-bottom: 2rem;
 }
-.pl-10{
-  padding-left: 2.5rem;
-}
 .pl-2{
   padding-left: 0.5rem;
 }
@@ -1702,6 +1696,9 @@ video {
 }
 .pl-6{
   padding-left: 1.5rem;
+}
+.pl-9{
+  padding-left: 2.25rem;
 }
 .pr-4{
   padding-right: 1rem;
@@ -1717,9 +1714,6 @@ video {
 }
 .pt-32{
   padding-top: 8rem;
-}
-.pl-9{
-  padding-left: 2.25rem;
 }
 .text-left{
   text-align: left;
@@ -1770,6 +1764,10 @@ video {
 .text-\[9px\]{
   font-size: 9px;
 }
+.text-base{
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
 .text-lg{
   font-size: 1.125rem;
   line-height: 1.75rem;
@@ -1785,10 +1783,6 @@ video {
 .text-xs{
   font-size: 0.75rem;
   line-height: 1rem;
-}
-.text-base{
-  font-size: 1rem;
-  line-height: 1.5rem;
 }
 .font-black{
   font-weight: 900;
@@ -2402,6 +2396,9 @@ input:focus-visible {
   --tw-bg-opacity: 1;
   background-color: rgb(20 184 166 / var(--tw-bg-opacity, 1));
 }
+.hover\:bg-white\/15:hover{
+  background-color: rgb(255 255 255 / 0.15);
+}
 .hover\:text-\[\#004182\]:hover{
   --tw-text-opacity: 1;
   color: rgb(0 65 130 / var(--tw-text-opacity, 1));
@@ -2475,6 +2472,14 @@ input:focus-visible {
 .focus\:outline-none:focus{
   outline: 2px solid transparent;
   outline-offset: 2px;
+}
+.focus\:ring-0:focus{
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+.focus\:ring-offset-0:focus{
+  --tw-ring-offset-width: 0px;
 }
 .active\:scale-95:active{
   --tw-scale-x: .95;
