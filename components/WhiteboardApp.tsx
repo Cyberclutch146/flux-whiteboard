@@ -11,19 +11,10 @@ import LoginScreen   from "./LoginScreen";
 import Dashboard     from "./Dashboard";
 import Notebook      from "./Notebook";
 import { useBoardStore } from "@/store/board";
+import { auth } from "@/lib/firebase";
+import { signInAnonymously, onAuthStateChanged } from "firebase/auth";
 
 type AppState = 'loading' | 'login' | 'dashboard' | 'board' | 'notebook';
-
-/** Generates a stable guest ID for this browser session */
-function getOrCreateGuestId(): string {
-  const key = "synq_guest_id";
-  let id = sessionStorage.getItem(key);
-  if (!id) {
-    id = "guest_" + Math.random().toString(36).substring(2, 10);
-    sessionStorage.setItem(key, id);
-  }
-  return id;
-}
 
 const generateRoomCode = () => Math.random().toString(36).substring(2, 9).toUpperCase();
 
@@ -32,13 +23,33 @@ export default function WhiteboardApp() {
 
   const [appState, setAppState] = useState<AppState>('loading');
 
-  // Guest user — uid is stable for the session, displayName can be changed any time
+  // User — uid comes from Firebase anonymous auth, displayName is managed locally
   const [user, setUser] = useState<{ uid: string; displayName: string } | null>(null);
   const [roomId, setRoomId] = useState<string | null>(null);
 
-  /** Called from LoginScreen – enter workspace as guest */
+  // Sign in anonymously on mount via Firebase Auth
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+      if (firebaseUser) {
+        // Firebase user already authenticated — restore session
+        setUser((prev) => ({
+          uid: firebaseUser.uid,
+          displayName: prev?.displayName || `Guest-${firebaseUser.uid.slice(-4).toUpperCase()}`,
+        }));
+      }
+    });
+
+    // Trigger anonymous sign-in
+    signInAnonymously(auth).catch((err) => {
+      console.error("Firebase anonymous auth failed:", err);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  /** Called from LoginScreen – set the display name and enter */
   const handleLogin = (username: string) => {
-    const uid = getOrCreateGuestId();
+    const uid = auth.currentUser?.uid || `fallback_${Math.random().toString(36).slice(2, 10)}`;
     const displayName = username.trim() || `Guest-${uid.slice(-4).toUpperCase()}`;
     setUser({ uid, displayName });
     setAppState('dashboard');
@@ -59,7 +70,7 @@ export default function WhiteboardApp() {
   };
 
   const handleLoadingDone = () => {
-    // If we already have a guest session, go straight to the dashboard
+    // If we already have a user session, go straight to the dashboard
     if (user) {
       setAppState('dashboard');
     } else {
