@@ -437,7 +437,7 @@ export default function Dashboard({ user, onSignOut, onRename, onJoinRoom, onCre
                 <div className="flex flex-col gap-2 relative z-10">
                   <SocialLink href="https://github.com/Cyberclutch146" icon={<Github size={16}/>} label="GitHub" />
                   <SocialLink href="https://www.linkedin.com/in/swagata-ganguly-453aa6327/" icon={<Linkedin size={16}/>} label="LinkedIn" />
-                  <SocialLink href="https://www.instagram.com/undiagnosed.psycopath" icon={<Instagram size={16}/>} label="Instagram" />
+                  <SocialLink href="https://www.instagram.com/sagotology" icon={<Instagram size={16}/>} label="Instagram" />
                   <SocialLink href="https://swagata-portfolio-amber.vercel.app" icon={<Globe size={16}/>} label="Portfolio" />
                 </div>
               </motion.div>
@@ -460,7 +460,7 @@ export default function Dashboard({ user, onSignOut, onRename, onJoinRoom, onCre
           <div className="flex items-center justify-center gap-6 pointer-events-auto bg-[var(--bg-primary)]/80 backdrop-blur-md px-6 py-3 rounded-full border border-[var(--border-primary)] shadow-md w-auto">
             <motion.a whileHover={{ scale: 1.15, y: -3 }} href="https://github.com/Cyberclutch146" target="_blank" rel="noreferrer" className="text-[var(--text-primary)] hover:text-gray-400 transition-all"><Github size={22} strokeWidth={2}/></motion.a>
             <motion.a whileHover={{ scale: 1.15, y: -3 }} href="https://www.linkedin.com/in/swagata-ganguly-453aa6327/" target="_blank" rel="noreferrer" className="text-[#0a66c2] hover:text-[#004182] transition-all"><Linkedin size={22} strokeWidth={2}/></motion.a>
-            <motion.a whileHover={{ scale: 1.15, y: -3 }} href="https://www.instagram.com/undiagnosed.psycopath" target="_blank" rel="noreferrer" className="text-[#e1306c] hover:text-[#b01e4a] transition-all"><Instagram size={22} strokeWidth={2}/></motion.a>
+            <motion.a whileHover={{ scale: 1.15, y: -3 }} href="https://www.instagram.com/sagotology" target="_blank" rel="noreferrer" className="text-[#e1306c] hover:text-[#b01e4a] transition-all"><Instagram size={22} strokeWidth={2}/></motion.a>
             <motion.a whileHover={{ scale: 1.15, y: -3 }} href="https://swagata-portfolio-amber.vercel.app" target="_blank" rel="noreferrer" className="text-[#2ecc71] hover:text-[#27ae60] transition-all"><Globe size={22} strokeWidth={2}/></motion.a>
           </div>
         </div>
